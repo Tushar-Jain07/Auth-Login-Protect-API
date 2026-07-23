@@ -1,0 +1,20 @@
+{
+  "name": "flyrank-auth-api",
+  "version": "1.0.0",
+  "description": "Secure Auth API with Supabase — FlyRank Internship Assignment 4",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": ["api", "express", "supabase", "auth", "jwt", "flyrank"],
+  "author": "Tushar Jain",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.0",
+    "@supabase/supabase-js": "^2.49.1",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
