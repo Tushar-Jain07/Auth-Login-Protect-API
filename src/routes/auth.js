@@ -4,16 +4,12 @@ const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
 
-// ─── POST /auth/signup ──────────────────────────────────────────────
-// Purpose: Register a new user account via Supabase Auth
+// POST /auth/signup - register new user
 router.post("/signup", async (req, res) => {
   const { email, password } = req.body;
 
-  // Input validation
   if (!email || !password) {
-    return res.status(400).json({
-      error: "Email and password are required",
-    });
+    return res.status(400).json({ error: "Email and password are required" });
   }
 
   const { data, error } = await supabase.auth.signUp({ email, password });
@@ -28,22 +24,15 @@ router.post("/signup", async (req, res) => {
   });
 });
 
-// ─── POST /auth/login ───────────────────────────────────────────────
-// Purpose: Authenticate user and return JWT tokens
+// POST /auth/login - authenticate and return tokens
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
-  // Input validation
   if (!email || !password) {
-    return res.status(400).json({
-      error: "Email and password are required",
-    });
+    return res.status(400).json({ error: "Email and password are required" });
   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     return res.status(401).json({ error: "Invalid login credentials" });
@@ -57,11 +46,8 @@ router.post("/login", async (req, res) => {
   });
 });
 
-// ─── POST /auth/logout ──────────────────────────────────────────────
-// Purpose: Terminate the user session (protected route)
+// POST /auth/logout - end session (protected)
 router.post("/logout", requireAuth, async (req, res) => {
-  // The middleware has already verified the token is valid.
-  // Call signOut to end the session on Supabase's side.
   const { error } = await supabase.auth.signOut();
 
   if (error) {

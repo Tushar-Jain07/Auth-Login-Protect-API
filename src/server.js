@@ -1,12 +1,9 @@
 require("dotenv").config();
-
-// Initialize Supabase client (validates env vars on import)
-require("./supabaseClient");
+require("./supabaseClient"); // make sure supabase connects
 
 const createApp = require("./app");
 
 const PORT = process.env.PORT || 3000;
-
 const app = createApp();
 
 app.listen(PORT, () => {
